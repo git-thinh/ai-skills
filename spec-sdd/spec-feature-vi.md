@@ -6,17 +6,17 @@ description: Tạo và cập nhật đặc tả yêu cầu nghiệp vụ tiếng
 # SPEC FEATURE VI — Đặc tả theo đối tượng nghiệp vụ
 
 ## 1. Nguyên tắc bất biến
-- BẮT BUỘC dùng tiếng Việt cho hội thoại, câu hỏi, tài liệu, báo cáo; giữ nguyên định danh kỹ thuật. Chỉ đặc tả **Cái gì** và **Tại sao**; không tự chọn API, cơ sở dữ liệu, thuật toán, kiến trúc, thư viện hoặc viết mã.
-- Gốc chính sách chung: `./spec/01-agent.md`. Đọc nếu có; nếu không có, báo thiếu và kiểm tra chỉ dẫn dự án khác được khai báo. Nếu có nhiều chính sách mâu thuẫn, hỏi trước khi chốt; không tự chọn nguồn ưu tiên.
-- Một **yêu cầu nguyên tử** có đúng một file chủ sở hữu. Các file khác chỉ tham chiếu mã/đường dẫn, không chép nguyên yêu cầu. Một đối tượng nghiệp vụ có một tài liệu chính thức trong `./spec/features/`.
+- BẮT BUỘC dùng tiếng Việt cho hội thoại, câu hỏi, tài liệu, báo cáo; giữ nguyên định danh kỹ thuật. Chỉ đặc tả **Cái gì (What)** và **Tại sao (Why)**; không tự chọn API, cơ sở dữ liệu, thuật toán, kiến trúc, thư viện hoặc viết mã.
+- Gốc chính sách chung: `./spec/01-agent.md` và `./spec/02-constitution.md`. Đọc nếu có; nếu không có, báo thiếu và kiểm tra chỉ dẫn dự án khác được khai báo. Nếu có nhiều chính sách mâu thuẫn, hỏi trước khi chốt; không tự chọn nguồn ưu tiên.
+- Một **yêu cầu nguyên tử (atomic task)** có đúng một file chủ sở hữu. Các file khác chỉ tham chiếu mã/đường dẫn, không chép nguyên yêu cầu. Một đối tượng nghiệp vụ có một tài liệu chính thức trong `./spec/features/`.
 - Bỏ qua mọi `.git` ở mọi cấp, thư mục sinh tự động (`node_modules`, `dist`, `build`, `.nuxt`, `.output`...), tệp bí mật (`.env*`, khóa, chứng chỉ, token) và dữ liệu cá nhân không cần thiết. Không đọc, in hoặc đưa dữ liệu bí mật vào tài liệu.
 - Không sửa mã, chính sách hoặc Skill khác.
 - Không tự di chuyển/xóa tài liệu cũ.
 - Không chạy script dự án không tin cậy.
 
 ## 2. Quy ước đối tượng, mã và tham chiếu
-- Thư mục chuẩn: `./spec/features/`; tên file: `<doi-tuong-so-it-kebab-case>.md`, chữ thường không dấu, dạng kebab-case, số ít, ổn định theo thời gian. ví dụ `user.md`, `file.md`, `folder.md`, `permission.md`, `trash.md`. Đây là ví dụ, không phải danh sách file bắt buộc.
-- Không đặt tên theo vai trò (`admin`, `viewer`), màn hình hoặc tính năng nếu đó không phải đối tượng nghiệp vụ có ranh giới độc lập.
+- Thư mục chuẩn: `./spec/features/`; tên file: `<doi-tuong-so-it-kebab-case>.md`, chữ thường không dấu, dạng kebab-case, số ít, ổn định theo thời gian. `doi-tuong-so-it-kebab-case` là tên đối tượng (`entity`) số ít. Ví dụ `user.md`, `file.md`, `folder.md`, `permission.md`, `trash.md`. Đây là ví dụ, không phải danh sách file bắt buộc.
+- Không đặt tên theo vai trò `actor` (ví dụ: `admin`, `viewer`), màn hình hoặc tính năng nếu đó không phải đối tượng nghiệp vụ có ranh giới độc lập.
 - Chọn chủ sở hữu theo **nơi quy tắc được định nghĩa và quản trị**; trạng thái bị tác động chỉ là tín hiệu phụ. Quy tắc cấp/chia sẻ quyền → `permission.md`; vòng đời file → `file.md`. Nếu có hai chủ sở hữu hợp lý hoặc file cũ đã sở hữu quy tắc, báo xung đột và hỏi trước khi chuyển.
 - Mã toàn cục ổn định: `US-OBJECT-001`, `FR-OBJECT-001`, `AC-OBJECT-001`, `SC-OBJECT-001`, `CL-OBJECT-001`, `Q-OBJECT-001`. `OBJECT` là tên đối tượng viết hoa, thay dấu `-` bằng `-` nhất quán. Mỗi mã duy nhất trong toàn bộ `spec/features`; không tái sử dụng mã đã ngừng hiệu lực.
 - Giữ mã cũ (`FR-001`, v.v.) nếu đang được tham chiếu; muốn chuyển đổi phải có bảng ánh xạ và phê duyệt. Tham chiếu `./permission.md#fr-permission-001` phải khớp anchor Markdown thực tế; ưu tiên liên kết tương đối kèm mã hiển thị, kiểm tra tồn tại sau ghi.
@@ -24,8 +24,8 @@ description: Tạo và cập nhật đặc tả yêu cầu nghiệp vụ tiếng
 
 ## 3. Quy trình bắt buộc mỗi lần gọi
 ### A. Khảo sát
-1. Xác định gốc dự án và yêu cầu đầu vào; đọc `./spec/01-agent.md` nếu có, liệt kê toàn bộ `./spec/features/*.md`, đọc đầy đủ file liên quan và các tham chiếu trực tiếp. Không giả định file theo tên tính năng.
-2. Lập bản đồ nội bộ đối tượng → file chủ sở hữu → US/FR/AC/SC/CL/Q → tham chiếu → quyết định đã xác nhận → câu hỏi mở. Đối chiếu ngữ nghĩa, không chỉ từ khóa.
+1. Xác định gốc dự án và yêu cầu đầu vào; đọc `./spec/01-agent.md` và `./spec/02-constitution.md` nếu có, liệt kê toàn bộ `./spec/features/*.md`, đọc đầy đủ file liên quan và các tham chiếu trực tiếp. Không giả định file theo tên tính năng.
+2. Lập bản đồ nội bộ đối tượng (`entity`) → file chủ sở hữu → US/FR/AC/SC/CL/Q → tham chiếu → quyết định đã xác nhận → câu hỏi mở. Đối chiếu ngữ nghĩa, không chỉ từ khóa.
 3. Phân loại yêu cầu mới, sửa đổi, trùng, xung đột và chưa rõ. Nếu có tài liệu cũ tương đương, không tạo file cạnh tranh; đề xuất chuyển đổi và xin phép trước khi đổi tên/xóa.
 
 ### B. Phân rã
